@@ -255,11 +255,12 @@ namespace ShCityFood
 			return Path.GetFullPath(fileName);
 		}
 
+		// Воспроизведение аудиосигнала по относительному пути в каталоге приложения
 		public static void PlayOrderAlert()
 		{
 			if (CurrentUser == null || !CurrentUser.CanPlaySound()) return;
 
-			string soundPath = System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Beep.wav");
+			string soundPath = "Beep.wav";
 			if (System.IO.File.Exists(soundPath))
 			{
 				new System.Media.SoundPlayer(soundPath).Play();
