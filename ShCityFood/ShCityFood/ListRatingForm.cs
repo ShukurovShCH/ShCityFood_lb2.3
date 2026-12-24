@@ -75,6 +75,16 @@ namespace ShCityFood
 			}
 
 			ShowRatingPanel(RatingPanel);
+
+			this.KeyPreview = true;
+            this.KeyDown += (s, e) =>
+            {
+                if (e.KeyCode == Keys.Escape)
+                {
+                    if (RatOnePanel.Visible) ShowRatingPanel(RatingPanel);
+                    else this.Close();
+                }
+            };
 		}
 
 		private ListBox FindFirstListBox(Control.ControlCollection controls)
