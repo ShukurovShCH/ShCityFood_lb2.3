@@ -70,6 +70,15 @@ namespace ShCityFood
 			}
 
 			ShowPanel(OrdersPanel);
+
+			this.KeyPreview = true;
+            this.KeyDown += (s, e) =>
+            {
+                if (e.KeyCode == Keys.Escape && !OrdersPanel.Visible)
+                {
+                    btnBackToOrders_Click(s, e); // Возврат в очередь заказов по Esc
+                }
+            };
 		}
 
 		private void TbChatInput_KeyDown(object sender, KeyEventArgs e)
